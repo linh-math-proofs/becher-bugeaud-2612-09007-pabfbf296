@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Normal Numbers and Strict Entropy Deficits Across Arbitrary Base Partitions"
+  description: "We resolve Problem 2 of Becher, Bugeaud, and Lew Deveali (arXiv:2612.09007) in full generality: for every partition R ∪ S of Z_>= 2 closed under multiplicative dependence, there exist 2^(aleph_0) real numbers ξ in (0, 1) that are normal to every base r in R and satisfy E(ξ, s) < 1 for every base s in S. Fixing one branching scale B = s_1^(q_0) >= 10^4 in S, we construct a denominator-free antipodal mass-shift tree measure whose step-down Fourier transfer operator contracts strictly with Wiener norm independent of both the scheduled base b_k in S and the scale ratio λ_k. On each finite stage driven by a finite subset of m active bases in S, truncating the Neumann series and absorbing all starting-depth dependence K_0 into a fixed real vector in R^(m+1) reduces bad Weyl frequencies to a linear-algebra dichotomy over Q^(m+1), closed uniformly in K_0 by the S-unit theorems of Evertse-Schlickewei-Schmidt (2002) and Evertse (1984)."
+  authors:
+    - "Linh V. H. Le"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Linh V. H. Le"
+
+classification:
+  arxiv: ["math.NT", "math.DS"]
+  msc2020: ["11K16", "11A63", "11D61", "11L07"]
+
+sources:
+  - title: "Normal Numbers and Strict Entropy Deficits Across Arbitrary Base Partitions"
+    authors:
+      - "Linh V. H. Le"
+    id: "url:https://github.com/linh-math-proofs/becher-bugeaud-2612-09007-pabfbf296"
+    type: "original-proof"
+    location: "https://github.com/linh-math-proofs/becher-bugeaud-2612-09007-pabfbf296/blob/main/RESEARCH_NOTE.pdf"
+    relationship: "other"
+    note: "Accompanying self-contained mathematical note RESEARCH_NOTE.pdf at repository root."
+    license: "Apache-2.0"
+  - title: "Normal numbers to multiplicatively independent bases in Cantor sets of Hausdorff dimension zero"
+    authors:
+      - "Verónica Becher"
+      - "Yann Bugeaud"
+      - "Simón Lew Deveali"
+    id: "arxiv:2612.09007"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.09007"
+    relationship: "background"
+    note: "In Section 1 (Problem 2) of arXiv:2612.09007v1, Becher, Bugeaud, and Lew Deveali ask whether, for every partition R ∪ S of Z_{>= 2} closed under multiplicative dependence, there exist uncountably many real numbers normal to every base in R and having base-s entropy strictly less than 1 for every base s in S. Their Theorem 1 settles the single-class case S = {b^n : n >= 1}; we resolve Problem 2 affirmatively for every partition."
+    license: "unknown"
+
+related_formalizations: []
+
+status:
+  scope: "Proves BecherBugeaud261209007.Problem2Statement (with answer := true): for every pair of sets R, S of natural numbers satisfying IsValidBasePartition R S (a disjoint partition of {b >= 2} closed under MultDependent), the set {ξ : ℝ | (∀ r ∈ R, IsNormalToBase r ξ) ∧ (∀ s ∈ S, entropy s ξ < 1)} is uncountable. Checked relative to standard Lean axioms (propext, Quot.sound, Classical.choice) plus the formalized statement Alpoge.EffectiveSubspace.statement."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "Alpoge.EffectiveSubspace.statement"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini (Google DeepMind)"
+        - "Claude (Anthropic)"
+      framework: "AI-assisted theorem proving and Lean 4 formalization"
+      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: "The language model Gemini 4 Neon did the heavy lifting on the proof, Lean formalization, and prose. The archived Lean proof of BecherBugeaud261209007.main_target was independently checked relative to standard Lean axioms plus the formalized statement Alpoge.EffectiveSubspace.statement."
+
+fidelity:
+  divergences: "Three transparent alignment notes between the Research Note and the Lean formalization: (1) Both prove the exact same theorem (Problem 2 of arXiv:2612.09007 for every valid base partition R, S with no parameter restrictions); the Research Note records cardinality 2^{aleph_0} explicitly, while Lean establishes uncountability via an explicit injection from ℕ → Bool (uncountable_of_inj_nat_bool). (2) The Research Note presents the streamlined antipodal mass-shift kernel built from a piecewise-linear trapezoid cutoff (B >= 10^4) with a K_0-uniform fixed-step finite-stage lemma proved via determinant column multilinearity and classical Evertse-Schlickewei-Schmidt (2002) and Evertse (1984); the Lean formalization uses the 4-fold boxcar-convolved smooth bump hBump with denominator-normalized transition weights transW (B >= 10^7), proportional-step stages (rho/2) K_0 <= Delta K <= rho K_0 (finite_stage_good_children), and derives sunit_eq_finite and evertse_sunit_lower_bound in SUnitBounds.lean from Alpoge.EffectiveSubspace.statement. (3) For the edge case S = empty, the Research Note invokes Borel's normal number theorem (1909), whereas Solution.lean constructs an explicit unpruned base-4 Cantor tree (problem2_case_S_empty, finite_stage_unpruned) using Weyl's criterion."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Linh V. H. Le"
+  notes: "Audited against the source problem statement and checked by Comparator."
+
+alignment:
+  namespace: "BecherBugeaud261209007"
+  statements:
+    - source: "Normal Numbers and Strict Entropy Deficits Across Arbitrary Base Partitions"
+      lean: "BecherBugeaud261209007.main_target"
+      module: "Challenge"
+      status: "proved"
+      note: "Mechanically checked in Lean 4 via Comparator."
+
+acknowledgements: "Built on Lean 4 and Mathlib."

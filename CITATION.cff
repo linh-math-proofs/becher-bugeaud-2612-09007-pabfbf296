@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this work or its formalization, please cite it as below."
+title: "Normal Numbers and Strict Entropy Deficits Across Arbitrary Base Partitions"
+version: "1.0.0"
+type: software
+authors:
+  - given-names: "Linh V. H."
+    family-names: "Le"
+    orcid: "https://orcid.org/0009-0009-4743-5806"
+abstract: "We resolve Problem 2 of Becher, Bugeaud, and Lew Deveali (arXiv:2612.09007) in full generality: for every partition R ∪ S of Z_>= 2 closed under multiplicative dependence, there exist 2^(aleph_0) real numbers ξ in (0, 1) that are normal to every base r in R and satisfy E(ξ, s) < 1 for every base s in S. Fixing one branching scale B = s_1^(q_0) >= 10^4 in S, we construct a denominator-free antipodal mass-shift tree measure whose step-down Fourier transfer operator contracts strictly with Wiener norm independent of both the scheduled base b_k in S and the scale ratio λ_k. On each finite stage driven by a finite subset of m active bases in S, truncating the Neumann series and absorbing all starting-depth dependence K_0 into a fixed real vector in R^(m+1) reduces bad Weyl frequencies to a linear-algebra dichotomy over Q^(m+1), closed uniformly in K_0 by the S-unit theorems of Evertse-Schlickewei-Schmidt (2002) and Evertse (1984)."
+license: "Apache-2.0"
+repository-code: "https://github.com/linh-math-proofs/becher-bugeaud-2612-09007-pabfbf296"
+date-released: "2026-12-11"
+doi: "10.5281/zenodo.25107335"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25107335"
+    description: "Zenodo Concept DOI (always resolves to the latest version)"
+keywords:
+  - "mathematics"
+  - "Lean 4"
+  - "Mathlib"
+  - "formal verification"
+  - "normal numbers"
+  - "base-b entropy"
+  - "block complexity"
+  - "multiplicatively independent bases"
+  - "S-unit equations"
+  - "Fourier transfer operator"
+references:
+  - type: article
+    title: "Normal numbers to multiplicatively independent bases in Cantor sets of Hausdorff dimension zero"
+    authors:
+      - given-names: "Verónica"
+        family-names: "Becher"
+      - given-names: "Yann"
+        family-names: "Bugeaud"
+      - given-names: "Simón Lew"
+        family-names: "Deveali"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.09007"
+        description: "arXiv identifier of the source problem"
+    url: "https://arxiv.org/abs/2612.09007"
