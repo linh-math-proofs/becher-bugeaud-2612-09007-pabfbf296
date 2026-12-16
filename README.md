@@ -5,6 +5,12 @@
 **Source Problem:** [arXiv:2612.09007](https://arxiv.org/abs/2612.09007)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/becher-bugeaud-2612-09007-pabfbf296/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/becher-bugeaud-2612-09007-pabfbf296/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.25107335)
+
 We resolve Problem 2 of Becher, Bugeaud, and Lew Deveali (arXiv:2612.09007) in full generality: for every partition R ∪ S of Z_{>= 2} closed under multiplicative dependence, there exist 2^{aleph_0} real numbers ξ in (0, 1) that are normal to every base r in R and satisfy E(ξ, s) < 1 for every base s in S. Fixing one branching scale B = s_1^{q_0} >= 10^4 in S, we construct a denominator-free antipodal mass-shift tree measure whose step-down Fourier transfer operator contracts strictly with Wiener norm independent of both the scheduled base b_k in S and the scale ratio λ_k. On each finite stage driven by a finite subset of m active bases in S, truncating the Neumann series and absorbing all starting-depth dependence K_0 into a fixed real vector in R^{m+1} reduces bad Weyl frequencies to a linear-algebra dichotomy over Q^{m+1}, closed uniformly in K_0 by the S-unit theorems of Evertse-Schlickewei-Schmidt (2002) and Evertse (1984).
 
 - **Axioms.** Depends on Lean's standard axioms plus declared external axioms: `Alpoge.EffectiveSubspace.statement`. There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
@@ -59,7 +65,7 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 ## How to verify
 
 **Prerequisites:**
-- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `v4.36.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
 - **Comparator (optional full replay):** On Linux, `lake comparator --paranoid` uses `bubblewrap` (`bwrap`, e.g. `sudo apt install bubblewrap`).
 - **Python 3.10+:** Install required packages: `pip install mpmath numpy`.
 
